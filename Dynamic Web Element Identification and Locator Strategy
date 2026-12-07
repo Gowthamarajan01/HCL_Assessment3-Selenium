@@ -1,0 +1,25 @@
+import java.time.Duration;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+public class Main{
+public static void main(String[]args){
+WebDriver d = new ChromeDriver();
+try{
+d.manage().window().maximize();
+d.get("https://example.com");
+WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+            By logButtonLocator = By.cssSelector("button[id^='login_btn_']");
+
+            WebElement logButton = wait.until(
+                ExpectedConditions.elementToBeClickable(logButtonLocator)
+            );
+            logButton.click();
+        } finally {
+            driver.quit();
+        }
+    }
+}
